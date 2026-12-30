@@ -19,6 +19,18 @@ jobs:
         with:
           gradle-version: '8.5'
 
+      - name: Unduh Three.js agar game offline
+        run: |
+          mkdir -p app/src/main/assets
+          curl -fsSL -o app/src/main/assets/three.min.js \
+            https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
+
+      - name: Pastikan file asset ada
+        run: |
+          test -f app/src/main/assets/index.html || (echo "index.html tidak ada" && exit 1)
+          test -f app/src/main/assets/three.min.js || (echo "three.min.js tidak ada" && exit 1)
+          ls -la app/src/main/assets
+
       - name: Cek modul proyek
         run: gradle projects
 
